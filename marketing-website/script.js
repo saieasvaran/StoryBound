@@ -144,7 +144,7 @@
       }
     });
   }
-  }
+  
 
   // Subtle pointer-controlled 3D illusion around Lumi; idle float runs in CSS.
   // Do not apply cursor-driven movement on touch devices or for reduced-motion users.
