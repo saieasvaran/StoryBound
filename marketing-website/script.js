@@ -91,15 +91,59 @@
 
   document.querySelector('#year').textContent = String(new Date().getFullYear());
 
-  // Avoid claiming that local static previews have an active signup backend.
+  // Storybound registration using Formspree
   const form = document.querySelector('#interest-form');
   const localNote = document.querySelector('#local-form-note');
-  if (form && (window.location.protocol === 'file:' || ['localhost','127.0.0.1'].includes(window.location.hostname))) {
-    if(localNote) localNote.hidden = false;
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      if(localNote){localNote.hidden=false;localNote.focus?.();localNote.scrollIntoView({block:'nearest'});}
+
+  if (form) {
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton.innerHTML;
+
+    if (localNote) {
+      localNote.textContent = '';
+      localNote.setAttribute('role', 'alert');
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (submitButton.disabled) return;
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Registering...';
+
+      if (localNote) localNote.hidden = true;
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          window.location.href = 'thank-you.html';
+        } else {
+          if (localNote) {
+            localNote.textContent = response.status === 429
+              ? 'Too many requests. Please wait and try again later.'
+              : 'Registration could not be completed. Please try again.';
+            localNote.hidden = false;
+          }
+        }
+      } catch (error) {
+        if (localNote) {
+          localNote.textContent = 'Registration could not be confirmed. Please check your connection.';
+          localNote.hidden = false;
+        }
+      } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonText;
+      }
     });
+  }
   }
 
   // Subtle pointer-controlled 3D illusion around Lumi; idle float runs in CSS.
