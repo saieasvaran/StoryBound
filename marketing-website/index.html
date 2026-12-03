@@ -315,9 +315,9 @@
 <div class="container join-layout"><div class="join-intro reveal"><span class="section-label label-light">10 / Stay in the story</span><h2 id="join-heading">The adventure is just beginning.</h2><p>Interested in following Storybound's development? Leave an adult email address to register your interest. No child's personal information is needed.</p><div class="join-lumi join-lumi-welcome"><img alt="Lumi the friendly owl wizard winking and waving beside the registration form" height="1289" loading="eager" src="assets/lumi-wink-registration.webp" width="1220"/></div></div>
 <div class="join-card reveal"><h3>Join the Storybound updates</h3><p>Updates about the game, prototype progress and planned availability.</p>
 <div class="local-form-note" hidden="" id="local-form-note">This sign-up form collects real submissions only after the site is deployed to Netlify with Forms enabled. See README.md for setup.</div>
-<form action="/thank-you.html" data-netlify="true" id="interest-form" method="POST" name="storybound-interest" netlify-honeypot="bot-field">
-<input name="form-name" type="hidden" value="storybound-interest"/>
-<p class="honeypot"><label>Leave this field blank <input autocomplete="off" name="bot-field" tabindex="-1"/></label></p>
+<form action="https://formspree.io/f/mjyrbbbk" id="interest-form" method="POST" name="storybound-interest">
+<input type="hidden" name="_subject" value="New Storybound Registration"/>
+<p class="honeypot"><label>Leave this field blank <input autocomplete="off" name="_gotcha" tabindex="-1"/></label></p>
 <label for="adult-email">Your email address <span aria-hidden="true">*</span></label>
 <input autocomplete="email" id="adult-email" maxlength="254" name="email" placeholder="you@example.com" required="" type="email"/>
 <label for="visitor-role">I am a…</label>
